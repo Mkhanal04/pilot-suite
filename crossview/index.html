@@ -20,11 +20,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  .cv-loop{position:relative;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#E8EAEE}
-  .cv-loop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;animation:cvfade 16s infinite}
-  .cv-loop img:nth-child(1){animation-delay:0s}.cv-loop img:nth-child(2){animation-delay:4s}.cv-loop img:nth-child(3){animation-delay:8s}.cv-loop img:nth-child(4){animation-delay:12s}
-  @keyframes cvfade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
-  @media (prefers-reduced-motion: reduce){.cv-loop img{animation:none}.cv-loop img:first-child{opacity:1}}
+  .cv-loop{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#E8EAEE}
+  .cv-loop img{display:none;width:100%;height:auto}
+  .cv-loop img.on{display:block}
+  .cv-ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .cv-ctl button{width:40px;height:40px;border:1px solid var(--rule-strong);border-radius:50%;background:transparent;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+  .cv-ctl button:hover{background:var(--rule)}
+  .cv-ctl .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-2,#555);min-width:44px}
+  .cv-ctl .c{flex:1;font-size:14px;color:var(--ink-2,#555)}
   .cv-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
   .cv-nums div{border-top:1px solid var(--rule-strong);padding-top:12px}
   .cv-nums b{display:block;font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
@@ -75,19 +78,25 @@
 
   <section class="section">
     <div class="wrap">
-      <figure class="shot">
-        <div class="cv-loop" role="img" aria-label="Agent Crossview on my own data: Home, the setup in layers, the cost receipt, and the panel that explains a number">
-          <img src="/content/crossview/home.jpg" alt="" width="1600" height="1000">
-          <img src="/content/crossview/setup.jpg" alt="" width="1200" height="1022" style="object-fit:contain;background:#E8EAEE">
-          <img src="/content/crossview/receipt.jpg" alt="" width="1600" height="1000">
-          <img src="/content/crossview/how-made.jpg" alt="" width="1600" height="278" style="object-fit:contain;background:#E8EAEE">
+      <figure class="shot cv-show">
+        <div class="cv-loop">
+          <img class="on" src="/content/crossview/home.jpg" alt="Crossview's Home: a limit dial, a receipt of $28 paid against about $972 per use, and the connectors that can act" width="1600" height="1000" data-c="Home: will I hit a limit, what did the work cost, what can my apps reach.">
+          <img src="/content/crossview/setup.jpg" alt="Claude Code's setup drawn as layers, from the folder on my Mac up to my projects" width="1200" height="1022" data-c="The setup in layers. Orange marks what can act outside the computer.">
+          <img src="/content/crossview/receipt.jpg" alt="The cost receipt: what I paid on two plans against the per-use price, model by model" width="1400" height="681" data-c="The receipt: what I paid against the per-use price of the same work.">
+          <img src="/content/crossview/how-made.jpg" alt="The panel behind a number: where it came from, how it was worked out, how sure it is, and what's missing" width="1600" height="278" data-c="Behind every number: where it came from and what's missing.">
         </div>
-        <figcaption>My own data for last week, Nov 23 to 29: Home, the setup in layers, the cost receipt, and the panel behind a number.</figcaption>
+        <div class="cv-ctl">
+          <button type="button" data-d="-1" aria-label="Previous screen">&larr;</button>
+          <button type="button" data-d="1" aria-label="Next screen">&rarr;</button>
+          <span class="n" aria-live="polite">1 of 4</span>
+          <span class="c">Home: will I hit a limit, what did the work cost, what can my apps reach.</span>
+        </div>
+        <figcaption>One week of my own data, Nov 23 to 29, 2026.</figcaption>
       </figure>
       <div class="cv-nums">
-        <div><b>$28 vs about $972</b><span>What I paid on my plans last week, and what the same work would cost per use.</span></div>
-        <div><b>48 of 67</b><span>Skills on my Mac I haven't used since April.</span></div>
-        <div><b>10 connectors</b><span>Can send, change or delete things for me without asking first.</span></div>
+        <div><b>$28 vs about $972</b><span>What I paid on my plans for that week, and what the same work would have cost per use.</span></div>
+        <div><b>48 of 67</b><span>Skills on my Mac I hadn't used since April.</span></div>
+        <div><b>10 connectors</b><span>Could send, change or delete things for me without asking first.</span></div>
       </div>
     </div>
   </section>
@@ -126,7 +135,7 @@
     <div class="wrap two">
       <h2 class="display">What it shows</h2>
       <div class="cv-figs">
-        <figure class="shot"><img src="/content/crossview/home.jpg" alt="Crossview's Home for last week: a limit dial at 93 percent, a receipt of $28 paid against about $972 per use, and 10 of 21 connectors that can act" width="1600" height="1000" loading="lazy"><figcaption>Home: three questions, one answer each. Will I hit a limit, what did the work cost, and what can my apps reach.</figcaption></figure>
+        <figure class="shot"><img src="/content/crossview/home.jpg" alt="Crossview's Home for Nov 23 to 29: a limit dial at 93 percent, a receipt of $28 paid against about $972 per use, and 10 of 21 connectors that can act" width="1600" height="1000" loading="lazy"><figcaption>Home: three questions, one answer each. Will I hit a limit, what did the work cost, and what can my apps reach.</figcaption></figure>
         <div class="cv-pair">
           <figure class="shot"><img src="/content/crossview/setup.jpg" alt="Claude Code's setup drawn as stacked layers, from its folder on the Mac up to my projects, with connectors that can act shown in orange" width="1200" height="1022" loading="lazy"><figcaption>Setup: each app's setup as layers, from its folder on my Mac up to my projects. Orange marks anything that can act for me outside the computer.</figcaption></figure>
           <figure class="shot"><img src="/content/crossview/receipt.jpg" alt="The cost receipt: what I paid on two plans against the per-use price of the same work, model by model" width="1400" height="681" loading="lazy"><figcaption>The receipt: what I paid against what the same work would cost per use, model by model.</figcaption></figure>
@@ -212,5 +221,13 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script>
+document.querySelectorAll('.cv-show').forEach(function(f){
+  var im=f.querySelectorAll('.cv-loop img'),n=f.querySelector('.cv-ctl .n'),c=f.querySelector('.cv-ctl .c'),i=0;
+  f.querySelectorAll('.cv-ctl button').forEach(function(b){b.addEventListener('click',function(){
+    im[i].classList.remove('on');i=(i+(+b.dataset.d)+im.length)%im.length;im[i].classList.add('on');
+    n.textContent=(i+1)+' of '+im.length;c.textContent=im[i].dataset.c;});});
+});
+</script>
 </body>
 </html>
