@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Crossview · Milan Khanal</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Agent Crossview reads the logs Claude Code, Codex and Cowork keep on a Mac and shows how they are set up, what they can reach and what the work costs. An open-source independent project by Milan Khanal.">
+<meta property="og:title" content="Agent Crossview · Milan Khanal">
+<meta property="og:description" content="Agent Crossview reads the logs Claude Code, Codex and Cowork keep on a Mac and shows how they are set up, what they can reach and what the work costs. An open-source independent project by Milan Khanal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://milankhanal.com/crossview">
+<meta property="og:image" content="https://milankhanal.com/content/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .cv-loop{position:relative;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#E8EAEE}
+  .cv-loop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;animation:cvfade 16s infinite}
+  .cv-loop img:nth-child(1){animation-delay:0s}.cv-loop img:nth-child(2){animation-delay:4s}.cv-loop img:nth-child(3){animation-delay:8s}.cv-loop img:nth-child(4){animation-delay:12s}
+  @keyframes cvfade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){.cv-loop img{animation:none}.cv-loop img:first-child{opacity:1}}
+  .cv-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+  .cv-nums div{border-top:1px solid var(--rule-strong);padding-top:12px}
+  .cv-nums b{display:block;font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+  .cv-nums span{font-size:15px;color:var(--body)}
+  .cv-who{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .cv-who div{border:1px solid var(--rule);border-radius:10px;padding:20px;background:var(--surface)}
+  .cv-who h3{font-size:15px;font-weight:600;margin-bottom:8px}
+  .cv-who p{font-size:16px;color:var(--body);margin-bottom:12px}
+  .cv-who a{font-size:15px}
+  .cv-figs{display:grid;gap:40px}
+  .cv-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .cv-three{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:20px;align-items:start}
+  .prose p{font-size:17px;color:var(--body);max-width:760px;margin-bottom:14px}
+  .tests li .gave{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
+  .cv-tag{display:inline-block;font-family:'IBM Plex Mono',Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule-strong);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+  @media (max-width: 900px){.cv-nums,.cv-who,.cv-pair,.cv-three{grid-template-columns:1fr}.cv-nums b{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="/">Milan Khanal</a>
+    <nav class="links" aria-label="Site">
+      <a href="/work">Work</a>
+      <a href="/lab" class="on">Lab</a>
+      <a href="/writing">Writing</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="right">
+      <button class="btn small quiet" id="theme-toggle" type="button" aria-pressed="false">Dark</button>
+      <a class="btn small" href="/Milan_Khanal_Resume.pdf">Resume</a>
+      <a class="btn small" href="mailto:milan.khanal25@gmail.com">Email</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="page-head">
+    <div class="wrap noimg">
+      <div>
+        <div class="mono crumb"><a href="/">Home</a> / <a href="/lab">Lab</a> / Agent Crossview</div>
+        <h1 class="display">Agent Crossview</h1>
+        <p class="lead">A local app that reads the logs Claude Code, Codex and Cowork already keep on my Mac, and shows how they're set up, what they can reach and what the work costs.</p>
+        <div class="meta"><span class="mono">Independent project</span><span class="mono">Built Oct 2026</span><span class="mono">Open source, MIT</span><span class="mono">Mac and Windows</span></div>
+        <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn primary" href="https://github.com/Mkhanal04/agent-crossview" rel="noopener">See the code on GitHub</a><a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7519067497094877184/" rel="noopener">Watch the walkthrough on LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <figure class="shot">
+        <div class="cv-loop" role="img" aria-label="Agent Crossview on my own data: Home, the setup in layers, the cost receipt, and the panel that explains a number">
+          <img src="/content/crossview/home.jpg" alt="" width="1600" height="1000">
+          <img src="/content/crossview/setup.jpg" alt="" width="1200" height="1022" style="object-fit:contain;background:#E8EAEE">
+          <img src="/content/crossview/receipt.jpg" alt="" width="1600" height="1000">
+          <img src="/content/crossview/how-made.jpg" alt="" width="1600" height="278" style="object-fit:contain;background:#E8EAEE">
+        </div>
+        <figcaption>My own data for last week, Nov 23 to 29: Home, the setup in layers, the cost receipt, and the panel behind a number.</figcaption>
+      </figure>
+      <div class="cv-nums">
+        <div><b>$28 vs about $972</b><span>What I paid on my plans last week, and what the same work would cost per use.</span></div>
+        <div><b>48 of 67</b><span>Skills on my Mac I haven't used since April.</span></div>
+        <div><b>10 connectors</b><span>Can send, change or delete things for me without asking first.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="display">What to take from it</h2>
+      <div class="cv-who">
+        <div><h3>If you're hiring for product</h3><p>I found a problem in my own daily work, made the product calls, and shipped it with AI coding tools, with a second AI checking every number.</p><a href="#decisions">The decisions and what each gave up</a></div>
+        <div><h3>If you build with AI</h3><p>It's free and open source. It reads only your own computer and sends nothing anywhere.</p><a href="https://github.com/Mkhanal04/agent-crossview" rel="noopener">Get the code</a></div>
+        <div><h3>If you run AI for a team</h3><p>Cost and reach across vendors in one view, and next, the decisions behind the work.</p><a href="#shows">What it shows</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="display">The problem</h2>
+      <div class="prose">
+        <p>It started with my own frustration: frequent rework, or Claude Code and Codex not following the instructions or skills I thought they were supposed to be running.</p>
+        <p>Each vendor reports on its own tool and can't see the others. Nothing showed me the whole picture: how each tool is set up, what it can reach outside my computer, and what the work really costs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="display">My role</h2>
+      <div class="prose">
+        <p>I defined the product, its scope and its safety rules, and made every product call. AI coding tools wrote the code. A second AI checked every number against the raw logs before I saw it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shows">
+    <div class="wrap two">
+      <h2 class="display">What it shows</h2>
+      <div class="cv-figs">
+        <figure class="shot"><img src="/content/crossview/home.jpg" alt="Crossview's Home for last week: a limit dial at 93 percent, a receipt of $28 paid against about $972 per use, and 10 of 21 connectors that can act" width="1600" height="1000" loading="lazy"><figcaption>Home: three questions, one answer each. Will I hit a limit, what did the work cost, and what can my apps reach.</figcaption></figure>
+        <div class="cv-pair">
+          <figure class="shot"><img src="/content/crossview/setup.jpg" alt="Claude Code's setup drawn as stacked layers, from its folder on the Mac up to my projects, with connectors that can act shown in orange" width="1200" height="1022" loading="lazy"><figcaption>Setup: each app's setup as layers, from its folder on my Mac up to my projects. Orange marks anything that can act for me outside the computer.</figcaption></figure>
+          <figure class="shot"><img src="/content/crossview/receipt.jpg" alt="The cost receipt: what I paid on two plans against the per-use price of the same work, model by model" width="1400" height="681" loading="lazy"><figcaption>The receipt: what I paid against what the same work would cost per use, model by model.</figcaption></figure>
+        </div>
+        <figure class="shot"><img src="/content/crossview/how-made.jpg" alt="A How this was made panel: where the number came from, how it was worked out, how sure it is and what's missing" width="1600" height="278" loading="lazy"><figcaption>Every number opens a panel: where it came from, how it was worked out, how sure it is, and what's missing.</figcaption></figure>
+        <div class="cv-three">
+          <figure class="shot"><img src="/content/crossview/skills.jpg" alt="Skills: 19 of 67 used at least once, 48 not used since April 14" width="900" height="276" loading="lazy"><figcaption>Skills I actually use.</figcaption></figure>
+          <figure class="shot"><img src="/content/crossview/connectors.jpg" alt="Connectors: 21 set up, 10 can act for me, none ask first" width="900" height="257" loading="lazy"><figcaption>Connectors that can act for me.</figcaption></figure>
+          <figure class="shot"><img src="/content/crossview/smaller-model.jpg" alt="A suggestion to run a costly subagent on a smaller model, with a button to see the change" width="800" height="437" loading="lazy"><figcaption>A smaller model where one might do, with Undo.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="decisions">
+    <div class="wrap two">
+      <h2 class="display">Key decisions</h2>
+      <div>
+        <p class="tests-lead">Each one, and what it gave up.</p>
+        <ol class="tests">
+          <li><span class="mono">01</span><div><h3>One view across vendors, not a usage meter</h3><p>Each vendor already reports on its own tool. The value is the same view for Claude Code, Codex and Cowork side by side.<span class="gave">Gave up: depth on any single tool.</span></p></div></li>
+          <li><span class="mono">02</span><div><h3>It reads only this computer and sends nothing</h3><p>No account, no server, no upload. Real client and people's names show under neutral names.<span class="gave">Gave up: a team view for now. Sharing data across a team is still an open design question.</span></p></div></li>
+          <li><span class="mono">03</span><div><h3>Every number shows how it was made</h3><p>Where it came from, how sure it is, and what's missing, one click away. Estimates are labelled as estimates.<span class="gave">Gave up: a cleaner screen.</span></p></div></li>
+          <li><span class="mono">04</span><div><h3>Every alarming number comes with a fix</h3><p>Connectors that act without asking, or a subagent on a large model, come with a one-click change, a backup and Undo.<span class="gave">Gave up: nothing changes without my click.</span></p></div></li>
+          <li><span class="mono">05</span><div><h3>Three screens instead of seven</h3><p>In my own two-minute test I got lost between pages, so everything moved into Home, Setup and Work.<span class="gave">Gave up: two older views, until past weeks come back into Work.</span></p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="display">How I built it with AI</h2>
+      <div class="prose">
+        <p>I ran it in phases with checkpoints, the way I'd run enterprise delivery: a charter with a finish line and a stop rule, an audit of the numbers, requirements, design, then building one slice at a time.</p>
+        <p>Claude built it. Codex audited the numbers in every slice before I saw them; in the first audit it recomputed two weeks from the raw logs, and every token count matched. Gemini critiqued the plans and designs.</p>
+        <p>Before any code, three AI tools each proposed a design. A reviewer scored all four, including the build at the time, without knowing which tool made which.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="display">What went wrong</h2>
+      <div class="prose">
+        <p>I got lost in my own app. My two-minute test sent me through two extra pages, so I cut it to three screens.</p>
+        <p>Some logs are incomplete. Helper agents often keep only part of a reply's counts, so Crossview estimates the missing part from chats where the full totals exist, and labels it as an estimate.</p>
+        <p>A principal AI engineer commented on my post: load the connectors that can send or delete only for the work that needs them. That's now on the list for the next release.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2 class="display">In progress: Decision Layers</h2>
+      <div>
+        <span class="cv-tag">Concept, on my November records</span>
+        <div class="prose"><p>Next, Crossview summarizes the decisions behind the work, in layers: the month across projects, one project, one decision, and the evidence behind it. Here it is on a real call: choosing the narration voice for a bedtime-story app through blind listening tests. The AI's first pick was the free voice; the blind test overruled it.</p></div>
+        <figure class="shot" style="margin-top:12px"><img src="/content/crossview/decision-layers.jpg" alt="Four layers: 272 decisions in November across projects, one app's 87 calls, the narration voice decision with its evidence and cost, and the blind test behind it" width="2000" height="1086" loading="lazy"><figcaption>From the month across projects down to the evidence behind one call.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap two">
+      <h2 class="display">Contact</h2>
+      <div>
+        <a class="email" href="mailto:milan.khanal25@gmail.com">milan.khanal25@gmail.com</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/milankhanal41">LinkedIn</a>
+          <a href="https://github.com/Mkhanal04/portfolio">GitHub</a>
+          <a href="https://calendly.com/milan-khanal25/new-meeting">Book a call</a>
+          <a href="/Milan_Khanal_Resume.pdf">Resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Milan Khanal · Dallas, TX</span>
+    <span><a href="/work">Work</a> · <a href="/lab">Lab</a> · <a href="/writing">Writing</a> · <a href="/about">About</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
